@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Para ti 💌</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      background: linear-gradient(to top right, #000000, #fad0c4);
+      height: 100vh;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Segoe UI', sans-serif;
+      color: #fff;
+      text-align: center;
+    }
+
+    h1 {
+      font-size: 3em;
+      text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+    }
+
+    p {
+      font-size: 1.2em;
+      max-width: 600px;
+      margin-top: 1em;
+      text-shadow: 1px 1px 3px rgba(0,0,0,0.2);
+    }
+
+    .heart {
+      position: absolute;
+      width: 20px;
+      height: 20px;
+      background: red;
+      transform: rotate(45deg);
+      animation: float 10s infinite;
+    }
+
+    .heart::before,
+    .heart::after {
+      content: '';
+      position: absolute;
+      width: 20px;
+      height: 20px;
+      background: red;
+      border-radius: 50%;
+    }
+
+    .heart::before {
+      top: -10px;
+      left: 0;
+    }
+
+    .heart::after {
+      left: -10px;
+      top: 0;
+    }
+
+    @keyframes float {
+      0% {
+        transform: translateY(100vh) rotate(45deg);
+        opacity: 1;
+      }
+      100% {
+        transform: translateY(-10vh) rotate(45deg);
+        opacity: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div>
+    <h1>Te amo 💕</h1>
+    <p>
+      Amorcito mio, te amo demaciado, se que tal vez no soy el mejor novio que has tenido, pero quiero quedarme contigo
+      formar una familia contigo, tener un futuro a tu lado y sin importar lo que pase o los detallitos que tengamos siempre estare a tu lado.
+      se que estas acostumbrada a estar sola, pero ya no es asi amor ahora estoy yo, no voy a dejarte sola y voy apoyarte en lo que pueda
+      pues como eh dicho ya somos esposos aunque aun no tengamos papeles amor jsjs, te amo y lo voy a ser siempre, te amare cada dia mas,
+      pues si no estas a mi lado me siento un cero a la izquierda, me siento como rey sin reyna, sinceramente ya no me visualizo un futuro sin ti
+      y pues espero que estemos siempre juntos pues lo que mas ahnelo y mas si tenemos una princesita igual de hermosa que tu mi amor, TE AMO❤️
+    </p>
+  </div>
+
+  <script>
+    // Crear corazones flotantes
+    const totalHearts = 30;
+    for (let i = 0; i < totalHearts; i++) {
+      let heart = document.createElement("div");
+      heart.className = "heart";
+      heart.style.left = Math.random() * 100 + "vw";
+      heart.style.animationDuration = (5 + Math.random() * 5) + "s";
+      heart.style.opacity = Math.random();
+      heart.style.transform = `scale(${0.5 + Math.random() * 1}) rotate(45deg)`;
+      document.body.appendChild(heart);
+    }
+  </script>
+</body>
+</html>
